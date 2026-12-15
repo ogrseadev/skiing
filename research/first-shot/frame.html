@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>三峰滑雪 · 松岭首拍</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{background:#11263c;color:white;font:600 16px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden;touch-action:manipulation;user-select:none;margin:0}
+#world,#veil,main{position:fixed;inset:0;width:100%;height:100%}
+#veil{background:linear-gradient(180deg,#0a20387d,transparent 23%,transparent 48%,#0c23397a 68%,#081f38f7);pointer-events:none}
+body[data-mode=ride] #veil{background:linear-gradient(180deg,#0a203884,transparent 22%,transparent 75%,#091d3544)}
+body[data-mode=album] #veil{background:#081d37a6;backdrop-filter:blur(9px)}
+header{position:fixed;inset:max(env(safe-area-inset-top),18px) max(env(safe-area-inset-right),4vw) auto max(env(safe-area-inset-left),4vw);display:flex;align-items:center;gap:10px;letter-spacing:.07em;font-size:clamp(15px,2.4vh,23px);text-shadow:0 1px 6px #10223d44}
+header span{border-left:1px solid #ffffff66;padding-left:12px;opacity:.94;font-size:.73em}
+button,a{font:inherit;cursor:pointer;border:0;color:inherit;text-decoration:none;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid #ffb73a;outline-offset:4px}
+#sound{display:flex;align-items:center;gap:7px;margin-left:auto;background:#0a234da6;padding:9px 14px;border:1px solid #ffffff57;border-radius:30px;font-size:13px}
+#sound[aria-pressed=false] svg{opacity:.45}
+#launch,#tip{position:absolute;bottom:max(calc(5vh + env(safe-area-inset-bottom)),18px);left:0;width:100%;text-align:center}
+h1{font-size:clamp(26px,min(6.3vw,6.5vh),68px);line-height:1.25;letter-spacing:-.04em;margin:0;text-shadow:0 2px 15px #0e253977;font-weight:900}
+p{margin:.5em 0 1.3em;font-weight:500;font-size:clamp(14px,2.3vh,21px)}
+.primary{border-radius:40px;display:inline-flex;gap:1.3em;align-items:center;justify-content:center;padding:.79em 1.65em;background:#ff5828;box-shadow:inset 0 1px #ff9566,0 5px 18px #6710002e;font-size:clamp(16px,2.3vh,22px);font-weight:800;min-width:10em}
+.primary:active{transform:scale(.97)}
+.primary:hover{background:#ee481a}
+.primary:disabled{background:#274761}
+#tip{pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:9px;bottom:max(8vh,28px)}
+#call{font-weight:800;letter-spacing:.01em;background:#0c263eee;font-size:clamp(16px,3.1vh,32px);border-radius:32px;padding:.6em 1.4em}
+#call.on{background:#fd531e;box-shadow:0 0 0 4px white,0 0 39px #ff6523}
+#scale{width:min(310px,72vw);position:relative;height:9px;background:#173251c9;box-shadow:0 0 0 1px #ffffffaa;border-radius:12px;margin-top:7px}
+#scale:before{content:"";position:absolute;left:35%;right:35%;top:0;bottom:0;background:#ff6f22}
+#scale:after{content:"";position:absolute;left:45%;right:45%;top:0;bottom:0;background:#ffd759}
+#mark{position:absolute;left:0;top:50%;transform:translate(-50%,-50%);height:22px;width:6px;background:white;box-shadow:0 0 0 1px #061b37ad;z-index:1;border-radius:12px}
+#album{position:absolute;top:54%;left:50%;transform:translate(-50%,-50%);width:min(90vw,94vh,920px)}
+article{background:#fffdf6;padding:clamp(8px,1.55vh,18px);color:#122a40;border-radius:7px;box-shadow:0 22px 65px #051a3975}
+#photo{display:block;width:100%;height:auto;border-radius:2px}
+#caption{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:1.7vh 1vw .6vh}
+h2{margin:0;font-size:clamp(19px,3.4vh,38px);font-weight:900;letter-spacing:-.03em;line-height:1.24}
+#coach{margin-top:5px;font-size:clamp(13px,1.87vh,19px);font-weight:500;color:#455769}
+#seal{flex:none;text-align:center;color:#d44626;font-size:clamp(12px,1.92vh,19px);padding:.33em .7em;border:2px solid;border-radius:5px;transform:rotate(-6deg);line-height:1.25}
+footer{display:flex;align-items:center;justify-content:center;gap:min(6vw,40px);margin-top:2.8vh}
+#save{font-size:clamp(14px,2vh,18px);padding:9px 4px;display:flex;gap:8px;align-items:center}
+@media (max-height:540px) and (orientation:landscape){
+ #album{display:flex;width:auto;align-items:center;gap:4vw;top:55%}article{width:min(60vw,102vh);flex:none}footer{flex-direction:column;flex:none;gap:4px;margin:0}.primary{min-width:8em;padding:.64em 1.25em}header{inset-block-start:7px}#sound{padding:5px 10px}#caption{padding:4px 1vw 0}h2{font-size:17px}#coach{font-size:12px;margin:2px 0 0}p{margin:5px 0 12px}#tip{bottom:5vh}#call{padding:.4em 1em}
+}
+@media (orientation:portrait){#album{top:50%;width:94vw}#launch{bottom:max(10vh,32px)}#caption{padding:12px 4px 6px}#tip{bottom:13vh}header{gap:7px}#sound{padding:7px 10px}}
+@media (max-width:359px){header span{display:none}#seal{display:none}footer{gap:10px}.primary{min-width:8em}}
+</style>
+<body data-mode="ready">
+<canvas id="world"></canvas><div id="veil"></div>
+<main>
+<header><svg width="38" height="26" viewBox="0 0 38 26" aria-hidden="true"><path d="M1 23 16 2 21 10 18 14 16 10 7 23Z M10 23 26 3 38 23 32 23 25 12 16 23Z" fill="white"/><path d="M19 23 25 16 29 23Z" fill="#ff5928"/></svg><b>三峰滑雪</b><span>松岭回转</span><button id="sound" aria-pressed="true"><svg width="15" height="16" viewBox="0 0 15 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 6h2l4-3v10l-4-3H1zM10 5q3 3 0 6M12 2q5 6 0 12"/></svg><b id="soundText">声音开</b></button></header>
+<section id="launch"><h1>和哈士奇拍张飞天照</h1><p id="intro">滑到火羽前，看准橙色，点一下起跳。</p><button id="go" class="primary" disabled>雪场准备中</button></section>
+<section id="tip" hidden><div id="call"></div><div id="scale"><div id="mark"></div></div></section>
+<section id="album" hidden><article><canvas id="photo" width="1440" height="840"></canvas><div id="caption"><div><h2 id="title"></h2><div id="coach"></div></div><b id="seal">松岭<br>留影</b></div></article>
+<footer><button id="retry" class="primary">再拍一次</button><a id="save" download="三峰滑雪-松岭合影.jpg"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>保存合影</a></footer></section>
+</main>
+<script>/*GAME*/</script>
+</body></html>

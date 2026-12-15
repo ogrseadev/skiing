@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>三峰滑雪 · 兴趣卡本地试玩</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:white;font-family:"PingFang SC",sans-serif;background:#081f39;display:grid;place-items:center;min-height:100vh;min-height:100dvh}
+main{width:min(100vw,48vh,430px);height:min(100vh,900px);height:min(100dvh,900px);display:flex;flex-direction:column;background:linear-gradient(#0a2c52,#3872a3 50%,#0d3057);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+nav{display:flex;align-items:center;justify-content:space-between;flex:none;padding:10px 16px;background:#0a335b}
+small{opacity:.8;font-size:13px}section{position:relative;flex:1;min-height:0}#feed{display:flex;flex-direction:column;justify-content:center;padding:0 16px}
+#face{position:relative;width:100%;height:min(54vh,436px);border-radius:14px;overflow:hidden;border:1px solid #97c8ed}
+canvas{touch-action:none;position:absolute;inset:0;height:100%;width:100%;user-select:none}
+button{border:0;cursor:pointer;font:inherit;font-weight:bold;color:white;background:#29547b;padding:6px 15px;border-radius:18px}
+#enter{padding:15px;border-radius:26px;background:#fff;color:#122f53}#trial{cursor:pointer}
+#status{position:absolute;top:40%;width:100%;text-align:center;background:#102e50;padding:18px}
+h1{font-size:28px;margin:0 0 1rem}p{font-size:13px;opacity:.85;text-align:center}
+[hidden]{display:none!important}
+@media(max-width:600px){main{width:100%;max-height:100dvh}main.skiing nav small{display:none}}
+@media(orientation:landscape){main.skiing{width:min(100vw,1300px);height:min(100dvh,720px)}}
+</style>
+<main>
+  <nav><small>兴趣卡 · 本地模拟</small><button id="music">试听配乐</button><button id="back" hidden>返回试玩卡</button></nav>
+  <section id="feed">
+    <h1>三峰滑雪</h1>
+    <div id="face"><canvas id="trial"></canvas></div>
+    <p>松岭回转  ·  二哈同步挑战</p>
+    <button id="enter">进入雪场 · 横握游玩　›</button>
+  </section>
+  <section id="stage" hidden>
+    <canvas id="world"></canvas><canvas id="hud"></canvas>
+    <div id="status" role="status">准备雪场中 · 竖握时请向左横过手机</div>
+  </section>
+</main>
+<script>
+/*SDK*/
+</script>
+<script>
+/*GAMES*/
+const $=id=>document.getElementById(id)
+const dpr=window.devicePixelRatio||1
+const bgm=new Audio('/*BGM*/')
+const landingMusic=/*LANDING_BGM*/
+bgm.loop=true
+function stopTrack(){
+  bgm.pause()
+  $('music').textContent='试听配乐'
+}
+$('music').onclick=async()=>{
+  if(!bgm.paused){stopTrack();return}
+  await bgm.play()
+  $('music').textContent='暂停配乐'
+}
+const clips=/*SOUNDS*/,players=new Map()
+function createClip(name){
+  if(!clips[name])return
+  const player=new Audio()
+  players.set(name,player)
+  player.onError=fn=>{player.onerror=fn}
+  player.onPlay=fn=>{player.onplaying=fn}
+  player.onCanplay=fn=>{player.oncanplay=fn}
+  player.stop=()=>{player.pause();player.currentTime=0}
+  player.destroy=()=>{
+    player.pause();player.onerror=player.onplaying=player.oncanplay=null;player.removeAttribute('src');player.load()
+    if(players.get(name)===player)players.delete(name)
+  }
+  return player
+}
+let app,card,renderer,scope,revision=0,returnMusic=false
+const rect=id=>$(id).getBoundingClientRect()
+function showCard(){
+  card?.dispose()
+  const {width,height}=rect('trial')
+  card=trialGame({canvas:$('trial'),width,height,dpr})
+}
+$('trial').onclick=()=>card.tap()
+function fail(error){
+  console.error(error)
+  $('status').hidden=false
+  $('status').textContent='无法绘制雪场，请检查浏览器图形加速后返回重试'
+}
+$('enter').onclick=async()=>{
+  const id=++revision
+  card.hide()
+  returnMusic=!bgm.paused
+  $('music').hidden=true
+  if(landingMusic==='pause')stopTrack()
+  document.querySelector('main').classList.add('skiing')
+  $('feed').hidden=true;$('stage').hidden=$('back').hidden=false
+  $('status').hidden=false;$('status').textContent='准备雪场中 · 竖握时请向左横过手机'
+  const canvas=$('world'),hud=$('hud')
+  canvas.createImage=()=>new Image()
+  canvas.requestAnimationFrame=requestAnimationFrame.bind(window)
+  canvas.cancelAnimationFrame=cancelAnimationFrame.bind(window)
+  try{
+    const {width,height}=rect('hud')
+    const api={getSystemInfoSync:()=>({pixelRatio:dpr})}
+    scope=sdk.createScopedThreejs(canvas,{api,displaySize:{width,height}})
+    renderer=new scope.WebGLRenderer({antialias:true})
+    const game=await raceGame({THREE:scope,renderer,canvas,hud,width,height,dpr,bottom:14,
+      panorama:'/*SKY*/',createSurface:()=>{
+        const surface=document.createElement('canvas')
+        surface.getContext('2d',{willReadFrequently:true})
+        return surface
+      },
+      read:()=>JSON.parse(localStorage.getItem('ski-preview-v1')),
+      save:data=>localStorage.setItem('ski-preview-v1',JSON.stringify(data)),
+      alive:()=>revision===id,failed:fail,clips,createClip})
+    if(id!==revision){game.dispose();return}
+    app=game
+    const latest=rect('hud')
+    if(latest.width!==width||latest.height!==height)app.resize(latest.width,latest.height,14)
+    if(document.hidden)app.hide()
+    $('status').hidden=true
+  }catch(error){if(id===revision)fail(error)}
+}
+$('back').onclick=()=>{
+  ++revision
+  app?.dispose();renderer?.dispose();scope?.dispose()
+  app=renderer=scope=null
+  document.querySelector('main').classList.remove('skiing')
+  $('stage').hidden=$('back').hidden=true;$('feed').hidden=false
+  $('music').hidden=false
+  if(returnMusic&&bgm.paused)bgm.play().then(()=>{$('music').textContent='暂停配乐'}).catch(stopTrack)
+  showCard()
+}
+for(const type of ['down','move','up','cancel']){
+  $('hud').addEventListener('pointer'+type,event=>{
+    if(type==='down')event.target.setPointerCapture(event.pointerId)
+    const {left,top}=rect('hud')
+    app?.touch(type,[{id:event.pointerId,x:event.clientX-left,y:event.clientY-top}])
+  })
+}
+window.addEventListener('resize',()=>{
+  if(!$('feed').hidden)showCard()
+  else app?.resize(rect('hud').width,rect('hud').height,14)
+})
+let resumeMusic=false
+document.addEventListener('visibilitychange',()=>{
+  const current=$('stage').hidden?card:app
+  if(document.hidden){
+    current?.hide()
+    resumeMusic=!bgm.paused
+    stopTrack()
+  }else{
+    current?.show()
+    if(resumeMusic)bgm.play().then(()=>{$('music').textContent='暂停配乐'}).catch(stopTrack)
+    resumeMusic=false
+  }
+})
+showCard()
+</script>
+</html>

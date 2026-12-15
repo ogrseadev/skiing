@@ -1,0 +1,169 @@
+/* Photographs are the focus of the finish screen. The same print treatment
+   marks the three pages of the trip, including an unvisited chapter. */
+#book{display:flex;align-items:center;gap:7px;height:44px;padding:0 16px;border-radius:26px;margin-right:8px;color:white;background:#132a42eb;border:1px solid #fff6;font-size:15px;font-weight:700}
+#bookCount{color:#ffe095;font:800 14px Arial}
+#book:hover{background:#265076}
+#home #meta{font-size:clamp(14px,2.1vh,22px);color:#ffdda0}
+#home #rule{font-size:clamp(16px,2.7vh,27px);font-weight:800;line-height:1.45}
+#home #best{color:#ffefbf}
+#controls span:nth-child(n+4){display:none}
+#home #controls span:nth-child(7){display:flex}
+#pad.intro .skill:not(#hop),#stick.intro{opacity:.54}
+#pad.intro .skill:hover,#stick.intro.held{opacity:1}
+#hop.now{outline:3px solid white;outline-offset:3px}
+#dialog{background:#07192fc4;backdrop-filter:blur(8px)}
+#report{display:flex;flex-direction:column;min-width:0}
+#reportNav{display:flex;align-items:center;justify-content:center;gap:6px}
+#reportNav button{margin:0;background:transparent;font-size:14px;font-weight:700;color:#335775;padding:12px}
+#reportNav button:hover{text-decoration:underline}
+#dialog:not(.finish) #stats{order:-1;margin:8px 0}
+#dialog:not(.finish) #report h2{order:-3}
+#dialog:not(.finish) #result{order:-2}
+#dialog:not(.finish) :is(#more,#resultBook,#advice,#finishTop){display:none}
+#dialog.finish .panel{background:none;border:0;box-shadow:none;color:#fff;width:min(93vw,1120px);padding:18px;display:grid;grid-template-columns:54fr 40fr;align-items:center;gap:5%;text-align:left}
+#dialog.finish .panel.noImage{display:block;width:430px}
+#dialog.finish .panel h2{font-size:clamp(23px,min(3.6vw,5vh),46px);line-height:1.16;letter-spacing:-.035em;transform:none}
+#dialog.finish #result{color:#fff;font-size:clamp(25px,min(4vw,6vh),66px);font-weight:900;margin:.5vh 0;letter-spacing:-.035em}
+#finishTop{display:flex;align-items:center;gap:14px;color:#ffe2a6;margin:0 0 1.8vh;font-size:clamp(14px,2.12vh,21px);font-weight:800}
+#starsNow{font-size:1.18em;color:#ffd271;letter-spacing:2px}
+#stageName{border-left:3px solid #ff4734;padding-left:11px}
+#advice{font-weight:650;color:#ecf5ff;font-size:clamp(14px,2.12vh,21px);line-height:1.6;max-width:22em;margin:5px 0 12px}
+#dialog.finish .launch{justify-content:flex-start;margin:1vh 0 12px}
+#dialog.finish .launch button{padding:0 1.3em;font-size:clamp(15px,2.25vh,20px);height:clamp(44px,7.2vh,64px);white-space:nowrap}
+#dialog.finish .launch .watch{background:#f2f7ff;color:#173552;box-shadow:0 4px #adc0d1}
+#dialog.finish .launch .go{order:-1}
+#dialog.finish .launch button+button{margin:0}
+#dialog.finish .launch{gap:12px}
+#dialog.finish #reward{margin:0 0 10px;align-self:flex-start;color:#ffdc90;padding:7px 12px;border-radius:6px;border:1px solid #ffce765c;background:#573c29cc}
+#dialog.finish #reward:disabled{color:white;border:0;background:#276059}
+#dialog.finish #reportNav{justify-content:flex-start;gap:clamp(14px,2.6vw,30px)}
+#dialog.finish #reportNav button{color:#edf7ff;padding:8px 0}
+#dialog.finish #more[aria-expanded=true]{color:#ffe3a4}
+#dialog.finish #stats{background:#f4fbff;color:#122d48;padding:14px;border-radius:12px;margin-top:8px}
+#dialog.finish #stats p{font-size:14px;line-height:1.65}
+#print{position:relative;display:block;width:100%;background:#fffdf6;padding:clamp(7px,1.6vh,18px);border-radius:6px;color:#10283e;text-align:left;transform:rotate(-2deg);box-shadow:0 7px 22px #02172b55}
+#shotImg{display:block;aspect-ratio:12 / 7;width:100%;object-fit:cover}
+#shotInfo{display:flex;flex-direction:column;padding:2.1vh 1.5% .6vh;gap:4px}
+#shotName{font-size:clamp(18px,min(2.45vw,3.3vh),32px);font-weight:900}
+#shotMeta{color:#3f5d70;font-weight:600;font-size:clamp(13px,1.9vh,18px)}
+#shotStamp{position:absolute;bottom:5%;right:5%;color:#c12625;border:2px solid;padding:.33em .45em;transform:rotate(9deg);font:900 clamp(15px,2.4vh,26px) "Songti SC",serif;box-shadow:0 0 0 2px #fffdf6,0 0 0 3px currentColor}
+#photoAction{position:absolute;right:5%;top:7%;color:white;background:#092943b8;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:700}
+#album{--paper:#fffdf5;pointer-events:auto;touch-action:pan-y;background:#071d34f7;color:white;display:flex;flex-direction:column;align-items:center;justify-content:safe center;overflow:auto;padding:calc(18px + var(--safe)) calc(4% + var(--right,0px)) calc(18px + var(--base)) calc(4% + var(--left));gap:3.4vh}
+#album header,#album footer{display:flex;align-items:center;gap:14px}
+#album header,#albumGrid{width:min(100%,1200px)}
+#album h2{font-weight:900;letter-spacing:.02em;font-size:clamp(18px,3.8vh,40px)}
+#album header{justify-content:space-between}
+#album button:not(.leaf){font-size:15px;padding:11px 18px;background:#244360;border-radius:9px;font-weight:750;white-space:nowrap}
+#album button:is(#poster,#download,#keepPic){background:#cf2632}
+#album footer{margin-top:3.5vh;font-size:clamp(14px,1.8vh,18px);color:#dae9f4}
+#albumCount{color:#ffdc91;font-weight:900}
+#poster,#allPics{margin-left:auto}
+#leaves{display:flex;gap:2%}
+.leaf{position:relative;flex:1;min-width:0;background:var(--paper);color:#132b41;padding:1%;border-radius:5px;text-align:left}
+.leaf:hover{box-shadow:0 0 0 3px #ffc25c}
+.leaf span{display:block;aspect-ratio:12 / 7;background:#d5e9f3;position:relative}
+.leaf img{width:100%;display:block}
+.leaf.empty span{background:linear-gradient(135deg,transparent 32%,#dfedf4 32% 53%,transparent 53%) 50% 65%/100% 100%,linear-gradient(30deg,#bfd9eb 32%,#d5e7f0 32%);display:grid;place-items:center}
+.leaf.empty span:after{content:attr(data-number);font:italic 900 clamp(24px,5vw,85px) Arial;color:#7e9db4}
+.leaf b,.leaf small{display:block}
+.leaf b{font-size:clamp(15px,1.65vw,23px);margin:5% 2% 2%;font-weight:900}
+.leaf small{font-size:clamp(12px,1.15vw,16px);color:#4e6477;margin:1% 2% 3%}
+.leaf em{position:absolute;right:5%;bottom:16%;color:#b2212c;font-size:clamp(11px,1vw,15px);font-weight:750;font-style:normal}
+#large{width:min(100%,119vh,1350px)}
+#largeImage{display:block;width:100%;aspect-ratio:12 / 7;object-fit:contain}
+#large footer{margin-top:2vh}
+@media (max-height:575px) and (min-aspect-ratio:11/10){
+ #home #rule{font-size:clamp(13px,4.2vh,19px)}
+ #home #best{font-size:13px}
+ #book{height:38px;padding:0 12px;font-size:14px}
+ #dialog.finish .panel{padding:9px;gap:3%;width:min(99%,236vh);grid-template-columns:50fr 46fr}
+ #dialog.finish #finishTop{margin:0 0 4px;font-size:13px}
+ #dialog.finish .panel h2{font-size:clamp(18px,5.6vh,27px)}
+ #dialog.finish #advice{font-size:13px;margin:1px 0 6px;line-height:1.45}
+ #dialog.finish .launch button{font-size:14px;height:36px;padding:0 13px}
+ #dialog.finish .launch{margin:3px 0 6px}
+ #dialog.finish #reportNav button{font-size:13px;padding:7px 0}
+ #dialog.finish #reward{padding:4px 8px;font-size:12px;margin:0 0 4px}
+ #shotName{font-size:16px}#shotMeta{font-size:12px}#shotStamp{font-size:13px;bottom:6%}
+ #photoAction{font-size:11px;padding:4px 8px}
+ #album{padding-top:calc(6px + var(--safe));padding-bottom:calc(6px + var(--base));gap:2vh}
+ #album header,#albumGrid{width:min(100%,223vh)}
+ #album button:not(.leaf){font-size:13px;padding:8px 12px}
+ #album footer{margin-top:2.4vh;font-size:12px;gap:9px}
+ .leaf em{display:none}
+ #large{width:min(100%,108vh)}
+}
+@media(max-aspect-ratio:11/10){
+ #book{height:40px;font-size:14px;padding:0 12px}
+ #bookCount,#book svg{display:none}
+ #home #rule{font-size:clamp(13px,3.9vw,18px)}
+ #home #meta{font-size:14px}
+ #dialog.finish .panel{display:flex;flex-direction:column;gap:2.6vh;width:min(100%,66vh);padding:12px 8px}
+ #dialog.finish #report{width:100%;text-align:center;align-items:center}
+ #dialog.finish #finishTop{margin-bottom:6px}
+ #dialog.finish #result{font-size:3.5vh}
+ #dialog.finish #advice{margin:0 0 1vh}
+ #dialog.finish #reward{align-self:center}
+ #dialog.finish .launch{justify-content:center;margin:4px 0 8px}
+ #shotInfo{padding-top:1vh;gap:2px}#shotStamp{font-size:14px;bottom:6%}
+ #album h2{font-size:clamp(15px,4.7vw,26px)}
+ #album footer{flex-wrap:wrap;gap:7px;justify-content:center}
+ #album footer span{font-size:13px}
+ #albumHint{width:80%}
+ #album button:not(.leaf){font-size:14px;padding:10px 13px}
+ #leaves{display:grid;gap:1.7vh}
+ .leaf{padding:8px}
+ .leaf span{width:47%;float:left;margin-right:5%}
+ .leaf b{margin-top:6%;font-size:clamp(16px,4.5vw,24px)}
+ .leaf em{position:static}
+ #poster,#allPics{margin:0}
+ #descriptor{width:100%;text-align:center}
+}
+@media(max-aspect-ratio:11/10) and (max-height:705px){
+ #dialog.finish .panel{gap:10px}
+ #dialog.finish #advice{font-size:13px;line-height:1.4}
+ #dialog.finish #reward{font-size:12px;margin-bottom:4px}
+ #dialog.finish .launch button{height:37px;font-size:14px}
+ #dialog.finish .panel h2{font-size:20px}
+ #shotName{font-size:16px}#shotMeta{font-size:12px}
+ #book{padding:0 9px;margin-right:6px}
+}
+@media(max-width:699px) and (min-aspect-ratio:11/10){
+ #book span,#book svg,#outfit svg{display:none}
+ #book,#outfit{padding:0 9px;font-size:13px;height:36px}
+ #actions .icon{width:36px;height:36px}
+ #home #routes button{width:95px}
+ #home #routes button+button{margin-left:5px}
+}
+#dialog:not(.finish) #personal{display:none}
+#personal{font-size:clamp(13px,1.8vh,18px);color:#c8e6fb;font-weight:650}
+#personal.improved{color:#95f9df}
+#routes small{white-space:nowrap}
+@media(min-aspect-ratio:11/10) and (min-height:576px){
+ #routes button{width:clamp(134px,11.6vw,174px)}
+ #routes b{top:8px;right:8px;width:19px;height:19px;font-size:15px}
+}
+@media(max-width:699px) and (min-aspect-ratio:11/10){
+ #routes small{letter-spacing:0;font-size:11px}
+ #routes button{padding:6px}
+ #chapter{margin-bottom:2px}
+ #best{margin-top:1vh}
+ #home #rule{margin-top:5px}
+ #home .launch,#home #routes{margin-top:2.6vh}
+ #home .launch button{height:39px}
+}
+@media(max-aspect-ratio:11/10) and (max-height:718px){
+ #home{padding-top:calc(56px + var(--safe))}
+ #home #name{font-size:min(11vw,6.25vh);margin:.5vh 0}
+ #home #chapter{margin:0}
+ #home #rule{margin-top:.5vh}
+ #home #routes{margin-top:1.2vh}
+ #home #routes button{padding:5px 4px}
+ #home #routes small{font-size:11px;margin-top:4px}
+ #home #routes b{top:2px;right:2px;width:15px;height:15px;font-size:12px}
+ #home #routes button{padding-right:12px}
+ #home #routes button small{margin-right:-8px}
+ #couplet{top:calc(13vh + var(--safe))}
+}
+
+#print.dusk #photoAction{top:auto;bottom:29%}

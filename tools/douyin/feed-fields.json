@@ -1,0 +1,7 @@
+{
+  "PlanName": "三峰滑雪 - 雪场挑战投放计划",
+  "RecommendReasonPrefix": "三峰",
+  "RecommendReasonSuffix": "滑雪",
+  "Button": "进入雪场",
+  "BgmConfig": { "auto_play": true, "landing_behavior": "pause", "bgm_ducking_volume": 1 }
+}

@@ -1,0 +1,20 @@
+
+.ski-card {
+  padding: 0;
+  background: #103f6b;
+  border-color: #b9daf2;
+}
+.ski-body {
+  position: relative;
+  align-items: center;
+  justify-content: center;
+}
+.ski-canvas {
+  width: 100%;
+  height: 100%;
+}
+.ski-retry {
+  position: absolute;
+  color: #fff;
+  font-size: 16px;
+}

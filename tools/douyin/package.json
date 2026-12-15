@@ -1,0 +1,6 @@
+{
+  "devDependencies": {
+    "@open-dy/interest-card-cli": "0.1.6",
+    "@open-dy/threejs": "0.1.1"
+  }
+}

@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>三峰滑雪 · 新春灯会</title>
+<style>
+:root{font-family:"PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#102e4b;background:#b5dafa;--safe:0px;--base:0px;--left:0px}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+canvas,.screen,#wash{position:absolute;top:0;left:0;width:100%;height:100%}
+#hud,.screen,#wash{pointer-events:none}
+button{appearance:none;-webkit-appearance:none;border:0;font:inherit;color:inherit;cursor:pointer;pointer-events:auto}
+button:focus{outline:0}button:focus-visible{outline:3px solid #ffb75d;outline-offset:4px}
+button:active{transform:translateY(2px)}
+[hidden]{display:none!important}
+#wash{background:linear-gradient(90deg,#09223fbc,rgba(14,42,72,.5) 32%,transparent 64%),linear-gradient(0deg,#17375966,transparent 18%)}
+#home{color:white;padding-left:6%;display:flex;justify-content:center;flex-direction:column;align-items:flex-start;text-shadow:0 2px 10px #13305245}
+.brand{display:flex;align-items:center;font-size:16px;font-weight:800;letter-spacing:.08em}
+.brand svg{width:52px;height:31px;margin-right:11px}
+.brand span{font:italic 800 16px Arial;margin-left:20px;letter-spacing:.04em;color:#ffdd80}
+h1,h2,p{margin:0}
+h1{font-size:11.5vh;font-size:clamp(54px,min(9vw,12vh),150px);font-weight:1000;letter-spacing:-.065em;line-height:1.22;transform:skewX(-9deg);margin:1.1vh 0 1.6vh -.03em;text-shadow:0 .055em 0 #21426965,0 .1em .4em #15334c24}
+#meta{font-size:18px;font-size:clamp(16px,2.4vh,24px);font-weight:700}
+#rule{font-size:16px;font-size:clamp(15px,2.14vh,22px);font-weight:600;margin-top:1.1vh;text-shadow:0 1px 6px #18334c}
+#routes{display:flex;align-items:stretch;margin-top:4.1vh}
+#routes button{position:relative;width:126px;width:clamp(112px,10.42vw,165px);text-align:left;padding:11px 13px 10px;border-radius:9px;background:#102e49cc;color:#f4faff;border:2px solid #ffffff40;font-size:16px;font-weight:750;transition:background .14s}
+#routes button+button{margin-left:10px}
+#routes button[aria-pressed=true]{background:#f4faff;color:#13314f;border-color:white;box-shadow:0 4px 0 #ff662b}
+#routes button:hover{border-color:#fff}
+#routes i{display:inline-block;width:10px;height:10px;margin-right:7px;background:#0aae84;vertical-align:1px;border-radius:50%}
+#routes button:nth-child(2) i{background:#348cfe;border-radius:2px}
+#routes button:nth-child(3) i{background:#8462cc;border-radius:1px;transform:rotate(45deg)}
+#routes small{display:block;font:600 13px Arial,sans-serif;margin-top:6px;letter-spacing:1px}
+#routes b{color:#ed9918;font-size:14px}
+.launch{display:flex;align-items:center;margin-top:3.8vh}
+.launch button{display:flex;align-items:center;justify-content:center;padding:0 23px;height:60px;height:clamp(52px,8.1vh,74px);border-radius:9px;font-weight:800;font-size:20px;font-size:clamp(17px,2.6vh,24px);background:#102d49f5;color:white;box-shadow:0 4px 0 #061d33}
+.launch button+button{margin-left:13px}
+.launch .go{background:#fa581e;box-shadow:0 4px 0 #bc3716;padding:0 32px}
+.launch .go:hover{background:#ff713a}
+.launch .watch{font-size:17px}
+.launch svg{margin-right:8px}
+.watch:hover,.icon:hover{background:#254967}
+kbd{font-size:.72em;text-shadow:none;font-family:inherit;font-weight:600;border-radius:5px;box-shadow:0 2px 0 #c7d4e0;background:#fff;color:#183550;min-width:26px;display:inline-flex;align-items:center;justify-content:center;padding:3px 8px;margin:0 5px 0 0}
+#go kbd{margin:0 0 0 16px}
+#controls{position:absolute;left:6%;bottom:5.8%;display:flex;align-items:center;font-size:15px;font-weight:600}
+#controls span{display:flex;align-items:center;margin-right:21px}
+#controls kbd{font-size:.9em}
+#actions{position:absolute;right:2.6%;top:calc(4% + var(--safe));display:flex}
+.icon{display:flex;justify-content:center;align-items:center;width:44px;height:44px;border-radius:50%;color:white;background:#102d49e0;margin-left:8px}
+#dialog{display:flex;justify-content:center;align-items:center;background:#0d345370;backdrop-filter:blur(4px);padding:12px;padding-top:calc(12px + var(--safe));padding-bottom:calc(12px + var(--base))}
+.panel{text-align:center;width:484px;max-width:100%;max-height:100%;overflow:auto;touch-action:pan-y;pointer-events:auto;padding:28px 25px 34px;background:#f6fbfffa;border-radius:18px;box-shadow:0 20px 90px #10243845}
+.panel h2{font-size:29px;font-weight:900;transform:skew(-6deg)}
+.panel strong{font:italic 900 46px Arial,sans-serif;color:#173454;display:block;margin:8px 0}
+.panel p{font-size:15px;line-height:1.8;white-space:pre-line}
+#goals{font-size:14px;padding:10px 0;color:#526984}
+#goals span{display:inline-block;padding:4px 9px}
+#goals b{display:block;font-size:26px;color:#b3bfce}
+#goals .won{color:#df8407}
+.panel .launch{margin-top:16px;justify-content:center}
+.panel .launch button{height:48px;font-size:16px;padding:0 24px}
+#back{background:none;font-size:15px;font-weight:700;padding:12px 15px 4px;color:#305777;margin-top:9px}
+#best{margin:1.9vh 0 0;font-weight:700;font-size:15px;min-height:20px}
+#loading{position:fixed;top:0;left:0;width:100%;height:100%;background:#153550;color:#fff;display:flex;flex-direction:column;justify-content:center;text-align:center;align-items:center;font-size:17px;padding:26px;line-height:1.8}
+#retry{margin-top:20px;padding:12px 24px;background:#ea561b;border-radius:12px}
+@media (pointer:coarse),(max-aspect-ratio:11/10){#controls,#go kbd{display:none}}
+@media (max-aspect-ratio:11/10){
+#home{justify-content:flex-start;padding:calc(8.2vh + var(--safe)) 5.5% 0}
+#actions{right:4%;top:calc(12px + var(--safe))}
+#actions .icon{width:40px;height:40px;margin-left:5px}
+h1{font-size:13vw;font-size:min(13vw,7.1vh);margin:1vh 0}
+.brand{font-size:15px}.brand svg{width:40px;height:26px}
+#meta,#rule{font-size:15px}
+#routes{margin-top:2.4vh;width:100%}
+#routes button{padding:9px 5px 8px;flex:1;font-size:15px;width:auto;text-align:center}
+#routes button+button{margin-left:6px}
+#routes small{font-size:12px}
+#routes i{margin-right:5px;width:8px;height:8px}
+#home .launch{position:absolute;left:5.5%;width:89%;bottom:calc(7vh + var(--base))}
+#home .launch button{height:56px;font-size:17px;padding:0 10px;flex:1}
+#home .launch .go{flex:1.4}
+#best{position:absolute;bottom:calc(8.5vh + 56px + var(--base));left:5.5%;font-size:14px}
+#wash{background:linear-gradient(#102d49c9,#1233547a 31%,transparent 54%,transparent 65%,#143957bd)}
+.panel{padding:23px 10px}.panel strong{font-size:40px}.panel h2{font-size:25px}.panel p{font-size:14px}
+.panel .launch button{padding:0 17px}#goals span{padding:3px 5px;font-size:12px}
+}
+@media(max-height:565px) and (min-aspect-ratio:11/10){
+#home{padding-top:var(--safe);padding-left:5%}h1{font-size:12vh}#controls{display:none}
+#routes{margin-top:3vh}#routes button{font-size:14px;padding:6px 9px;width:106px}
+#routes small{margin-top:2px;font-size:12px}.brand{font-size:14px}.brand svg{height:22px;width:37px}
+#home .launch button{height:43px;font-size:16px}#meta,#rule,#best{font-size:14px}
+.panel{padding:12px 15px}.panel strong{font-size:29px;margin:3px 0}.panel p{font-size:13px}#goals{padding:0}#goals b{font-size:20px}
+.panel .launch{margin-top:6px}.panel .launch button{height:39px}#back{margin-top:3px;padding:7px}
+}
+.mini #controls,.mini #go kbd{display:none}
+#safe{position:absolute;visibility:hidden;padding-top:var(--safe);padding-bottom:var(--base)}
+@media(max-height:701px) and (max-aspect-ratio:11/10){
+#home{padding-top:calc(4.2vh + var(--safe))}
+#routes{margin-top:1.8vh}#routes button{font-size:14px;padding:6px 0}#rule,#meta{font-size:14px}
+#home .launch{bottom:calc(4vh + var(--base))}#best{bottom:calc(5.7vh + 52px + var(--base));font-size:13px}
+#home .launch button{height:50px}
+}
+#outfit,.rotate{height:44px;display:flex;align-items:center;padding:0 18px;gap:9px;border-radius:24px;background:#102d49ed;color:white;font-size:15px;font-weight:750;box-shadow:inset 0 0 0 1px #ffffff42}
+#outfit:hover,.rotate:hover{background:#264d72}
+#chapter{color:#ffe3a0;font-weight:800;margin-bottom:7px;font-size:clamp(15px,2.4vh,22px);letter-spacing:.05em}
+#closet{display:flex;align-items:center;padding:calc(14px + var(--safe)) 5% calc(16px + var(--base));background:linear-gradient(90deg,#08294d83,transparent 62%)}
+.fitting{background:linear-gradient(145deg,#163e60fa,#0b233cef);color:white;padding:24px 26px 27px;border-radius:22px;width:min(440px,46vw);max-height:100%;overflow:auto;touch-action:pan-y;pointer-events:auto;border:1px solid #c4ebff66;box-shadow:0 18px 60px #112e4b46}
+.fitting h2{font-size:27px;font-weight:900;transform:skew(-7deg)}
+.fitting header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.fitting header span{color:#ffcf72;font-weight:800;font-size:14px}
+.row{display:flex;align-items:center;margin-top:13px;gap:9px}
+.row b{color:#c2dbef;font-size:14px;width:39px;flex-shrink:0}
+.choices{display:flex;align-items:center;flex:1;gap:6px}
+.choices button{font-size:15px;font-weight:bold;flex:1;border-radius:9px;height:45px;background:#ffffff12;padding:0 2px;border:1px solid #c1e0fc27}
+.choices button[aria-pressed=true]{background:#f3faff;color:#133353;border-color:white}
+.choices button:hover{border-color:#fff}
+.choices button:disabled{opacity:.66;cursor:default}
+.choices small{font-size:10px;display:block;font-weight:500;color:#d2e9ff}
+#color{justify-content:space-between}
+#color button{height:40px;max-width:40px;border-radius:50%;background:var(--dye);border:3px solid #12314f;box-shadow:inset 0 0 0 2px #ffffff22}
+#color button[aria-pressed=true]{outline:2px solid white;outline-offset:0;color:white;text-shadow:0 1px 3px #111a}
+#color button[aria-pressed=true]:after{content:'✓'}
+#boardHint{margin:9px 0 0 48px;color:#bcd7ed;font-size:13px}
+.fitting .launch{margin-top:21px}
+.fitting .launch button{height:47px;flex:1;font-size:16px;background:#284967;padding:0}
+.fitting .launch .go{background:#ff6024;flex:1.65}
+#fittingViews{display:flex;gap:8px;position:absolute;right:24%;bottom:calc(4% + var(--base));transform:translateX(50%)}
+@media(max-height:450px){#fittingViews{gap:5px}#fittingViews button{font-size:13px;height:36px;padding:0 13px}}
+@media(max-height:600px){
+ .fitting{padding:12px 18px 15px}.fitting header,.row{margin:5px 0}
+ .fitting h2{font-size:21px}.fitting .launch,#boardHint{margin-top:6px}
+ .choices button,.fitting .launch button{height:35px;font-size:13px}#color button{height:31px;max-width:31px}
+}
+@media(max-aspect-ratio:11/10){
+ #outfit{height:40px;font-size:14px;padding:0 13px;gap:6px}
+ #chapter{margin-bottom:4px;font-size:15px}
+ #rule{font-size:min(3.8vw,15px)}
+ #closet{justify-content:center;align-items:flex-end;padding:0 3% calc(12px + var(--base));background:linear-gradient(0deg,#0c3252bd,transparent 65%)}
+ .fitting{width:min(100%,460px);max-height:54%;padding:13px 15px 17px;border-radius:18px}
+ .fitting header{margin-bottom:5px}.fitting h2{font-size:21px}
+ .row{margin-top:7px;gap:5px}.row b{width:34px;font-size:13px}
+ .choices{gap:4px}
+ .choices button{font-size:14px;height:clamp(35px,5vh,44px)}
+ #color button{height:min(9.6vw,4.8vh);max-width:min(9.6vw,4.8vh)}
+ #boardHint{margin:6px 0 0 39px;font-size:12px}
+ .fitting .launch{margin-top:10px}.fitting .launch button{height:41px}
+ #fittingViews{right:3%;top:calc(9px + var(--safe));bottom:auto;transform:none}
+ #fittingViews button{height:36px;padding:0 12px;font-size:13px}
+ #best{width:90%;text-shadow:0 1px 4px #002343,0 1px 8px #002343}
+}
+@media(max-aspect-ratio:11/10) and (max-height:695px){
+ .fitting{padding:8px 13px 12px;max-height:55%}
+ .row{margin-top:5px}.fitting .launch{margin-top:7px}
+ .fitting .launch button{height:36px}
+ .fitting header span{font-size:12px}
+ #home{padding-top:calc(6.9vh + var(--safe))}.brand{font-size:13px}.brand span{margin-left:8px;font-size:13px}
+ #chapter{font-size:13px}
+}
+@media(max-width:355px){
+ #outfit svg{display:none}.choices button{font-size:13px}#routes button{font-size:13px}
+}
+#saveStatus{font-size:12px;color:#ffdf9c;margin-top:6px} @media(max-aspect-ratio:11/10){#saveStatus{position:absolute;bottom:calc(1vh + var(--base));text-shadow:0 1px 5px #11243b}}
+#reward{display:block;margin:2px auto 9px;padding:8px 17px;background:#dbf3fc;color:#124d72;font-size:14px;font-weight:750;border-radius:22px}
+#reward:disabled{color:#026858;background:#dcf8ef;cursor:default}
+@media(max-height:430px) and (min-aspect-ratio:11/10){
+ #closet{padding-top:calc(var(--safe) + 5px);padding-bottom:calc(6px + var(--base))}
+ .fitting{padding:7px 12px 10px}.fitting .launch button{height:32px}.fitting header{margin:0}
+ .fitting .row{margin-top:4px}.fitting .choices button{height:32px}
+}
+.skill{position:absolute;display:flex;align-items:center;justify-content:center;gap:8px;right:3%;bottom:calc(110 * var(--race-unit) + var(--base));height:51px;min-width:152px;padding:0 15px;border-radius:26px;background:linear-gradient(130deg,#8445cc,#403493);box-shadow:0 4px 13px #34215844,inset 0 0 0 1.5px #ddb8ff;color:white;font-size:16px;font-weight:800;touch-action:none}
+.skill kbd{margin:0 0 0 4px}
+#hop{left:calc(3% + var(--left));right:auto;background:linear-gradient(130deg,#087e93,#144478);box-shadow:0 4px 13px #16335444,inset 0 0 0 1.5px #9cf8ff}
+#hop.now{background:linear-gradient(130deg,#d6470e,#ff722c);box-shadow:0 0 16px #ff974e,inset 0 0 0 2px white}
+#hop:disabled,.skill:disabled{background:#293452c9;box-shadow:inset 0 0 0 1px #ffffff82}
+#dash.active{background:linear-gradient(110deg,#6136b0,#a643e1);box-shadow:0 0 15px #b282ff,inset 0 0 0 2px white}
+#style{left:calc(3% + var(--left));right:auto;transform:translateY(-61px);height:44px;border-radius:24px;min-width:152px;padding:0 12px;font-size:15px;background:#102947ee;box-shadow:inset 0 0 0 1.5px #afd9ff,0 3px 12px #122b5040}
+#style svg{color:#7cf8e2}
+#style.manual{background:#073b53;box-shadow:inset 0 0 0 1.5px #7cf8e2}
+#style:active{filter:brightness(1.36)}
+@media (max-width:800px){#controls span{margin-right:10px}}
+/* The disc and thumb share the same local axes as the snowfield. */
+#stick,#brake{display:none}
+.mobile #stick,.mobile #pad{position:absolute;touch-action:none;bottom:calc(12px + var(--base))}
+.mobile #stick{display:block;left:calc(4% + var(--left));width:var(--stick);height:var(--stick);border-radius:50%;color:#efffff;background:radial-gradient(circle,#0b274080 36%,#102940aa 72%);box-shadow:inset 0 0 0 2px #d2f6ffad,0 3px 12px #112a4545;cursor:grab}
+#stick svg{width:100%;pointer-events:none}
+#stick span{position:absolute;left:31%;top:31%;width:38%;height:38%;border-radius:50%;background:linear-gradient(#f4ffff,#99d6ec);box-shadow:0 3px 9px #001b3699,inset 0 0 0 2px #fff;transition:transform .13s ease-out;pointer-events:none}
+#stick span:after{content:"";position:absolute;inset:20%;border-radius:50%;border:2px solid #2a65864f}
+#stick.held{cursor:grabbing;box-shadow:inset 0 0 0 2px #9effee,0 0 14px #66eeff66}
+#stick.held span{transition:none;background:linear-gradient(#fff,#50f0df)}
+.mobile #pad{right:calc(3% + var(--right));width:var(--pad);height:var(--pad);pointer-events:none}
+.mobile #pad button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:43%;height:43%;min-width:0;padding:0;border-radius:50%;font-size:clamp(11px,calc(var(--pad) * .077),14px);line-height:1.1;white-space:nowrap;text-shadow:0 1px 3px #05183180;transform:none;pointer-events:auto}
+.mobile #pad svg{width:35%;height:35%}
+.mobile #pad kbd{display:none}
+.mobile #pad #hop{left:auto;right:0;bottom:0;width:51%;height:51%;font-size:clamp(14px,calc(var(--pad) * .095),17px)}
+.mobile #pad #dash{right:2%;bottom:57%}
+.mobile #pad #style{left:4%;bottom:51%;width:45%;height:45%}
+.mobile #pad #brake{right:auto;left:0;bottom:2%;background:linear-gradient(155deg,#435979eb,#152d48ed);box-shadow:inset 0 0 0 1.5px #d9ebff,0 3px 12px #122b5040}
+.mobile #pad #brake.held{background:#b93920}
+.mobile #pad button:enabled:active,.mobile #pad #brake.held{transform:scale(.93);filter:brightness(1.25)}
+/* The warm lacquer wash stays under the menu. Race HUD contrast is independent. */
+#wash{background:linear-gradient(95deg,#320d23ed 0%,#471129af 22%,#3b182d38 42%,transparent 62%),linear-gradient(0deg,#321a2e91,transparent 19%)}
+#home{color:#fff8e9}
+#edition{display:inline-block;margin-left:17px;padding:5px 11px 5px 13px;border:1px solid #ffc265;border-radius:4px;background:#ac1225;color:#ffdf94;font-size:15px;letter-spacing:.08em;line-height:1.2;box-shadow:0 2px 9px #46102645}
+#chapter{color:#ffdc8e}
+#home h1{letter-spacing:-.04em;text-shadow:0 .048em #76203380,0 7px 28px #4d102b52}
+#routes button{transition:none;border-color:#ffe8b34d;background:#341b32d9;color:#fff8e8}
+#routes button[aria-pressed=true]{background:#fff1d6;color:#531728;border-color:#fff7d8;box-shadow:0 4px 0 #d62329}
+#routes button:hover{border-color:#ffdc91}
+#routes b{position:absolute;right:6px;top:6px;width:23px;height:23px;border-radius:5px;transform:rotate(8deg);display:flex;align-items:center;justify-content:center;font:900 17px "Kaiti SC","KaiTi","Songti SC",serif;color:#ffdbac;border:1px dashed currentColor;opacity:.65}
+#routes button[aria-pressed=true] b{color:#95192c}
+#routes b.won,#routes button[aria-pressed=true] b.won{opacity:1;background:#c30e24;color:#ffe9ab;border:1px solid #f7b941;box-shadow:inset 0 0 0 2px #ac0d1c}
+#outfit,#home~#actions #sound{background:#271f36ec}
+.launch .go{background:linear-gradient(160deg,#eb3426,#ba0920);box-shadow:0 4px 0 #811227,inset 0 0 0 1px #ffac61;color:#fff6da}
+.launch .go:hover{background:#e51e21}
+#go kbd{background:#ffecbb;color:#862134;box-shadow:0 2px 0 #e8ac53}
+#blessing{font-size:15px;line-height:1.55;font-weight:800;color:#9b0d24;background:#fff2d5;margin:0 auto 11px;padding:7px;border-radius:7px}
+.panel:has(#blessing:not([hidden])){border-top:6px solid #b71925;background:#fffdf4}
+#color button:last-child{box-shadow:inset 0 0 0 3px #ffc660}
+.sprig{position:absolute;top:0;left:0;width:min(30vw,49vh);height:auto;pointer-events:none}
+@media(max-aspect-ratio:11/10){
+ #wash{background:linear-gradient(105deg,#361025c9,transparent 45%) top/100% 45% no-repeat,linear-gradient(#410f26ab,#35132b66 31%,transparent 53%,transparent 65%,#33162de0)}
+ #edition{margin-left:11px;font-size:12px;padding:4px 6px}
+ #home .brand span{margin-left:12px;font-size:13px}
+ #routes button{padding-left:2px;padding-right:2px}
+ #routes b{right:3px;top:4px;width:17px;height:17px;font-size:13px;border-radius:3px}
+ #routes i{display:none}
+ #routes small{letter-spacing:0}
+ .sprig{width:33vw}
+ #blessing{font-size:13px}
+}
+@media(max-width:380px),(max-aspect-ratio:11/10) and (max-height:702px){
+ #routes button{font-size:13px;padding-right:9px}
+ #routes b{width:16px;height:16px;top:4px;right:2px}
+ #home .brand svg{width:28px;margin-right:6px}
+ #edition{margin-left:7px;font-size:11px}
+}
+@media(max-height:575px) and (min-aspect-ratio:11/10){.sprig{display:none}#edition{font-size:11px}#routes b{display:none}}
+#couplet{display:none}
+@media(max-aspect-ratio:11/10){
+ #couplet{display:block;position:absolute;top:calc(13.2vh + var(--safe));right:3.8%;width:min(35vw,19vh);overflow:hidden}
+}
+@media(max-aspect-ratio:11/10) and (max-height:701px){
+ #couplet{top:calc(10vh + var(--safe));width:min(32vw,17vh)}
+}
+@media(max-width:360px){#couplet{width:29vw}}
+/* Mini-tool controls follow the logical edges of the rotated stage. */
+html.mini{overflow:hidden}
+.mini body{position:fixed;left:0;top:0;transform-origin:0 0}
+.mini #home,.mini #closet{padding-left:calc(4% + var(--left));padding-right:var(--right)}
+.mini #home{padding-bottom:var(--base)}
+.mini #actions{right:calc(3% + var(--right))}
+.mini #dialog{padding:calc(5px + var(--safe)) calc(8px + var(--right)) calc(6px + var(--base)) calc(8px + var(--left))}
+@media(max-height:460px){
+ .mini #home h1{font-size:10vh;margin:1vh 0}
+ .mini #routes,.mini #home .launch{margin-top:2vh}
+ .mini #best{margin-top:1vh}
+ .mini #chapter{margin-bottom:2px}
+ .mini .panel{padding:8px 12px}
+ .mini .panel p{line-height:1.4}
+ .mini .panel h2{font-size:21px}
+ .mini .panel strong{font-size:24px}
+}
+</style>
+</head>
+<body>
+<canvas id="world" aria-label="三峰滑雪场"></canvas><canvas id="hud" aria-hidden="true"></canvas>
+<div id="safe"></div><div id="wash"><svg class="sprig" viewBox="0 0 430 104" aria-hidden="true">
+<defs>
+ <g id="bud"><path d="M0 1C-22 -15 0 -24 0 -8C4 -26 23 -14 8 -5C26 -11 26 9 8 4C25 15 4 25 2 8C1 25 -20 17 -6 5C-26 16 -24 -10 -7 -3Z" fill="#e94134" stroke="#ffbd76" stroke-width="1.1"/><circle r="4" fill="#ffdc84"/></g>
+</defs>
+<path d="M-4 74Q46 37 117 36T204 15L271 -1M46 48L53 25 100 0M95 38L149 60 224 48M183 25L212 33 248 27M15 62L40 68 79 62" fill="none" stroke="#ffc572" stroke-width="3.3" stroke-linecap="round"/>
+<use href="#bud" transform="translate(45 43) scale(1.17)"/><use href="#bud" transform="translate(71 13) scale(.73)"/><use href="#bud" transform="translate(133 53) scale(.69)"/>
+<use href="#bud" transform="translate(157 28) scale(.89)"/><use href="#bud" transform="translate(215 33) scale(.48)"/>
+<path d="M274 32Q294 26 292 14Q270 17 274 32M99 80Q78 73 86 68Q99 68 99 80M307 54Q320 47 318 43Q306 41 307 54" fill="#ff7455"/>
+</svg></div>
+
+<main id="home" class="screen">
+  <div class="brand"><svg viewBox="0 0 64 34" fill="none" aria-hidden="true"><path d="M1 32 22 5 27 12 12 32ZM18 32 42 1 63 32H51L42 17 31 32Z" fill="#fff"/><path d="M27 32 42 24 48 32Z" fill="#ff652b"/></svg>三峰滑雪<b id="edition"></b><span id="stars"></span></div>
+  <svg id="couplet" viewBox="0 0 174 158" aria-hidden="true">
+ <defs>
+ <radialGradient id="silk"><stop stop-color="#ff5b2c"/><stop offset=".77" stop-color="#d61a20"/><stop offset="1" stop-color="#9d0b1d"/></radialGradient>
+ <g id="pendant" stroke="#ffcf6e" stroke-width="1.8">
+  <path d="M0 -35V-114M0 31V59M-3 44v14M3 44v14" fill="none"/>
+  <path d="M-10 -34H10V-28H-10ZM-10 28H10V34H-10ZM-4 41H4V44H-4Z" fill="#fabc47"/>
+  <ellipse rx="35" ry="30" fill="url(#silk)"/>
+  <path d="M-10 -28C-32 -24 -32 24 -10 28M10 -28C32 -24 32 24 10 28" fill="none" opacity=".65"/>
+ </g>
+ </defs>
+ <g fill="#ffeb99" font-family="Kaiti SC,KaiTi,serif" font-size="37" text-anchor="middle" font-weight="900">
+  <g transform="translate(46 75) rotate(6) scale(.85)"><use href="#pendant"/><text y="12">迎</text></g>
+  <g transform="translate(122 93) rotate(-5)"><use href="#pendant"/><text y="12">春</text></g>
+ </g>
+</svg>
+  <h1 id="name">松岭回转</h1>
+  <div id="chapter"></div><div id="meta"></div><p id="rule"></p>
+  <nav id="routes" aria-label="选择雪道"></nav>
+  <div class="launch">
+    <button id="go" class="go">开始滑行 <kbd>空格</kbd></button>
+  </div>
+  <p id="best"></p><div id="saveStatus"></div>
+  <div id="controls"><span><kbd>←</kbd><kbd>→</kbd> 转弯</span><span><kbd>↓</kbd> 减速</span><span><kbd>↑</kbd> 跳跃</span><span><kbd>空格</kbd> 冲刺</span><span><kbd>F</kbd> 切花式</span><span><kbd>R</kbd> 重来</span><span><kbd>Esc</kbd> 暂停</span></div>
+</main>
+<section id="closet" class="screen" hidden aria-label="滑手更衣室">
+  <div class="fitting">
+    <header><h2>滑手更衣室</h2><span id="look"></span></header>
+    <div class="row"><b>人物</b><div class="choices" id="rider"></div></div>
+    <div class="row"><b>外套</b><div class="choices" id="jacket"></div></div>
+    <div class="row"><b>配色</b><div class="choices" id="color"></div></div>
+    <div class="row"><b>雪板</b><div class="choices" id="board"></div></div>
+    <p id="boardHint"></p>
+    <div class="row"><b>雪迹</b><div class="choices" id="trail"></div></div>
+    <div class="launch"><button id="cancelLook">取消</button><button id="saveLook" class="go">保存装扮</button></div>
+  </div>
+  <div id="fittingViews">
+  <button id="rotate" class="rotate"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 5v6h-6M20 11a8 8 0 1 0 -2 7"/></svg>转身</button>
+  <button id="inspect" class="rotate">看近景</button>
+  </div>
+</section>
+<div id="actions">
+<button id="book" aria-label="打开三峰纪念册"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 3h20v18H2zM2 17l6-7 5 6 3-3 6 6"/><circle cx="16" cy="8" r="2"/></svg>纪念册 <span id="bookCount"></span></button>
+<button id="outfit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M8 3 2 6l2 6 3-1v10h10V11l3 1 2-6-6-3a4 4 0 0 1-8 0Z"/></svg><span id="gearLabel">换装</span></button>
+<button class="icon" id="sound" aria-label="关闭声音"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9l5 0 6-5v16l-6-5H3Z"/><path id="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
+<button class="icon" id="pause" hidden aria-label="暂停"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button>
+<button class="icon" id="exit" hidden aria-label="结束预览">✕</button>
+</div>
+<div id="stick" hidden role="slider" aria-label="左右滑动转向" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+  <svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="50" cy="50" r="43" stroke-dasharray="1 5.75" opacity=".55"/>
+    <path d="M20 42l-8 8 8 8M80 42l8 8-8 8" stroke-width="3.5"/>
+    <path d="M29 50h42M50 13v8M50 79v8" stroke-width="2" opacity=".65"/>
+  </svg>
+  <span></span>
+</div>
+<div id="pad" hidden>
+<button class="skill" id="style" title="切换下一跳花式"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10a8 8 0 1 0-2 8M20 4v6h-6"/><path d="M10 10l4 4m0-4-4 4"/></svg><span id="trickLabel">自动花式</span><kbd>F</kbd></button>
+<button class="skill" id="hop"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.5" aria-hidden="true"><path d="m4 11 8-7 8 7M12 4v13M3 20h18"/></svg><span id="hopText">跳跃</span><kbd>↑</kbd></button>
+<button class="skill" id="dash"><svg width="26" height="23" viewBox="-69 -56 138 102" fill="currentColor" aria-hidden="true"><path d="M4 4 14-39 65-48 53-26 26-21 46-16 34 1 19 2 27 10 7 35ZM-4 4-14-39-65-48-53-26-26-21-46-16-34 1-19 2-27 10-7 35Z"/></svg><span id="stock">冲刺 ×1</span><kbd>空格</kbd></button>
+<button class="skill" id="brake" data-key="ArrowDown"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 7 5 7-5M5 12l7 5 7-5M5 21h14"/></svg>减速</button>
+</div>
+<div id="dialog" class="screen" hidden>
+ <div class="panel" role="dialog" aria-modal="true" aria-labelledby="heading">
+  <button id="print" hidden>
+   <img id="shotImg" alt=""><span id="photoAction"></span>
+   <span id="shotInfo"><b id="shotName"></b><small id="shotMeta"></small></span><span id="shotStamp"></span>
+  </button>
+  <div id="report">
+   <div id="finishTop"><span id="stageName"></span><span id="starsNow"></span></div>
+   <h2 id="heading"></h2><strong id="result"></strong><span id="personal"></span>
+   <div id="advice"></div>
+   <button id="reward" hidden></button>
+   <div class="launch"><button class="go" id="again"></button><button class="watch" id="next">下一条雪道</button></div>
+   <nav id="reportNav"><button id="back">返回选图</button><button id="more" aria-expanded="false">成绩详情</button><button id="resultBook">纪念册</button></nav>
+   <div id="stats"><div id="blessing" hidden></div><p id="detail"></p><div id="goals"></div></div>
+  </div>
+ </div>
+</div>
+<section class="screen" id="album" role="dialog" aria-modal="true" aria-labelledby="bookTitle" hidden>
+ <header><h2 id="bookTitle">三峰纪念册</h2><button id="closeBook">返回</button></header>
+ <div id="albumGrid">
+  <div id="leaves"></div>
+  <footer><b id="albumCount"></b><span id="albumHint"></span><button id="poster" hidden>保存长图</button></footer>
+ </div>
+ <div id="large" hidden>
+  <img alt="" id="largeImage"><footer><span id="descriptor"></span><button id="keepPic">换成这张</button><button id="allPics">纪念册</button><button id="download">保存照片</button></footer>
+ </div>
+</section>
+<div id="loading"><span id="status">正在准备雪道…</span><button hidden id="retry">重新加载</button></div>
+<script>/*BUNDLE*/</script>
+</body>
+</html>

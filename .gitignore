@@ -1,0 +1,36 @@
+node_modules/
+.DS_Store
+**/.dycard/
+**/upload-assets/
+douyin/.agents/
+douyin/.claude/
+out/douyin-*/
+
+# Local platform bindings, generated outputs and release archives
+/douyin/
+/out/
+/demo/*/
+*.mp4
+*.zip
+/demo/three-peaks-douyin.html
+/research/松岭首拍.html
+.env
+.env.*
+*.local
+*.log
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.mobileprovision
+.npmrc
+.netrc
+**/__pycache__/
+*.pyc
+**/.codex/
+**/.vscode/
+**/.idea/
+
+# Keep platform recordings out of public releases
+*.mp3
